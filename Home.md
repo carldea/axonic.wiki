@@ -318,7 +318,11 @@ stateDiagram-v2
 ----------------------------------------
 
 ```
-```
+
+When going to the [Mermaid Live](https://mermaid.live/) to display the diagram (cut and paste) it should look like the following:
+
+![Screenshot 2024-10-07 at 12 55 13 AM](https://github.com/user-attachments/assets/65ff35ac-a444-48db-be10-4718c4cef2ee)
+
 
 ## Diagram with PlantUml notation
 Enter the `diagram plantuml` command to display the state machine in PlantUml.
@@ -344,6 +348,11 @@ Fred --> Fred : hello2
 ----------------------------------------
 
 ```
+
+When going to the [PlantUml](https://www.plantuml.com/plantuml) to display the diagram (cut and paste) it should look like the following:
+
+![Screenshot 2024-10-06 at 10 55 33 PM](https://github.com/user-attachments/assets/e350eb05-d297-4038-b56a-5eae4b303edd)
+
 
 ## Testing each transition
 Let's begin our session to test each transition.
