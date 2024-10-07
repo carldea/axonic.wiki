@@ -211,6 +211,8 @@ Copy and paste the above to https://www.plantuml.com/plantuml/uml
 A simple CLI can be created from the `org.carlfx.axonic.tools` package and class method `StateMachineCLI.beginConsoleSession(turnstileSM);`
 
 Before we begin let's call the help to see the available options to help display our state machine. Afterwards we will test each transition of our turnstile example.
+## Help
+The help menu will describe the available commands.
 
 ```bash
 Here is a state pattern of a Turnstile depicted here: 
@@ -257,7 +259,11 @@ Enter command or transition: h
 |  transition table - Show a transition table         |
 +-----------------------------------------------------+
 
+```
+## Displaying all states
+All states can be displayed with the `show states` command 
 
+```bash
 Your current state is: Locked
 Where to go next? (Type the transition name or line number to move to the next state)
 0) push ---> (Locked) 
@@ -269,6 +275,13 @@ Enter command or transition: show states
 Showing available states for Turnstile
  States: [Fred, Locked, Initial, Unlocked]
 
+```
+
+## Displaying a transition table
+A transition table describes the state pattern (flow). First column is the state, and subsequent columns are the transitions. 
+
+```bash
+
 Enter command or transition: transition table
 
 State     initial  push    coin      hello  hello2  
@@ -278,11 +291,13 @@ Locked    X        Locked  Unlocked  Fred   X
 Initial   Locked   X       X         X      X       
 Unlocked  X        Locked  Unlocked  X      X       
 
-Your current state is: Locked
-Where to go next? (Type the transition name or line number to move to the next state)
-0) push ---> (Locked) 
-1) coin ---> (Unlocked) 
-2) hello ---> (Fred) 
+
+```
+
+## Diagram with Mermaid notation
+Enter the `diagram mermaid` command to display the state machine in Mermaid.
+
+```bash
 
 Enter command or transition: diagram mermaid
 
@@ -299,6 +314,32 @@ stateDiagram-v2
    Locked --> Fred : hello
    Fred --> Fred : hello2
 
+
+----------------------------------------
+
+```
+```
+
+## Diagram with PlantUml notation
+Enter the `diagram plantuml` command to display the state machine in PlantUml.
+
+```bash
+
+Enter command or transition: diagram plantuml
+
+----------------------------------------
+Diagram plantuml https://www.plantuml.com/plantuml/uml
+----------------------------------------
+
+@startuml
+Locked --> Locked : push
+Locked --> Unlocked : coin
+Unlocked --> Unlocked : coin
+Unlocked --> Locked : push
+Locked --> Fred : hello
+Fred --> Fred : hello2
+[*] --> Locked : initial
+@enduml
 
 ----------------------------------------
 
