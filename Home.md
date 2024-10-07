@@ -60,6 +60,27 @@ public enum TurnstileState implements State {
 }
 ```
 
+## Predefined States
+Predefined states are available to indicate an `INITIAL`, `STOP`, `INVALID` states located in 
+
+```java
+public enum StateEnum implements State {
+    /**
+     * Initial state
+     */
+    INITIAL("Initial"),
+    /**
+     * Stop state
+     */
+    STOP("Stop"),
+    /**
+     * Invalid state
+     */
+    INVALID("Invalid");
+
+  // ... the rest
+}
+```
 Next, we'll use the factory method to create a StateMachine based on a name and a state pattern. A state pattern is an object that represents the state machines states and transitions. 
 
 ```java
@@ -94,6 +115,7 @@ As you will notice there are two ways to invoke code blocks:
 2. `Runnable` - This allows the developer to execute any arbitrary code.
 
 Now that you've defined the State Machine let's start interacting with it.
+# Testing your state machine
 
 ```java
 // Current state is Locked
@@ -101,7 +123,9 @@ Assertions.assertEquals(LOCKED, turnstileSM.currentState());
 
 // To transition to push the outgoing (next state) is back to itself in the Locked state.
 turnstileSM.t("push");
+Assertions.assertEquals("push", turnstileSM.currentTransition().name());
 Assertions.assertEquals(LOCKED, turnstileSM.currentState());
+Assertions.assertEquals(LOCKED, turnstileSM.previousState());
 
 // Transition with coin
 turnstileSM.t("coin", "c 3"); // 2nd parameter is optional input.
@@ -369,3 +393,7 @@ turnstileSM.initial(LOCKED);
 You can also affect the initial transition on the StatePattern instance by calling the `moveInitial(state);` method.
 
 Keep in mind the StatePattern defines the state machine's flow pattern and the StateMachine maintains the state when the caller is transitioning or progressing through (flow).
+
+Happy coding and I hope this will help you with managing state.
+
+Carl
