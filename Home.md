@@ -2,17 +2,32 @@ Please view the Wiki [here](https://github.com/carldea/axonic/wiki)
 # What's new? [Release notes](https://github.com/carldea/axonic/releases)
 - [0.0.1](https://github.com/carldea/axonic/releases/tag/release%2F0.0.1) 10/2024 - Initial creation.
 - [0.0.2](https://github.com/carldea/axonic/releases/tag/release%2F0.0.2) 10/06/2024 - Added a CLI tool to help developer visualize diagrams and transition tables.
+- [1.0.3](https://github.com/carldea/axonic/releases/tag/release%2F0.0.3) 10/07/2024 - Added new methods to define finer grain transitions.
 
 # Axonic
-A small Java based state machine.
+A Java based state machine.
+
+## Use Cases
+The following are common use cases for state machines.
+- Complex UIs such having multiple flows such as adding, editing, saving, canceling, to name a few.
+- Transactions 
+- Simple games, such as text adventure (MUDs)
+- Modeling Workflows
+
+## Features
+- Define state transitions (`StatePattern`)
+- An interactive CLI ([StateMachineCLI](https://github.com/carldea/axonic/blob/main/src/main/java/org/carlfx/axonic/tools/StateMachineCLI.java)) This allows the developer to test state transitions.
+- Diagram using [PlantUml](https://www.plantuml.com/) and [Mermaid live](https://mermaid.live/) syntax
+- Display a transition table of current state machine
+
 
 
 ## Quick Start
-To use Axonic in your project, download and install Java 21+ JDK.
+To use Axonic in your project, download and install Java 17+ JDK.
 
 *Gradle:*
 ```gradle
-implementation 'org.carlfx:axonic:0.0.2'
+implementation 'org.carlfx:axonic:1.0.3'
 ```
 
 *Maven:*
@@ -20,7 +35,7 @@ implementation 'org.carlfx:axonic:0.0.2'
 <dependency>
     <groupId>org.carlfx</groupId>
     <artifactId>axonic</artifactId>
-    <version>0.0.2</version>
+    <version>1.0.3</version>
 </dependency>
 ```
 
@@ -366,7 +381,7 @@ Where to go next? (Type the transition name or line number to move to the next s
 
 Enter transition: 0
 
-Secured Can not enter. called push from state LOCKED, input=push
+Secured. You may not enter. Transition push from state LOCKED, input=push
 transition: push - input = p
 
 Your current state is: Locked
@@ -397,7 +412,7 @@ Where to go next? (Type the transition name or line number to move to the next s
 
 Enter transition: 1
 
-Secured Can not enter. called push from state UNLOCKED, input=push
+Secured. You may not enter. Transition push from state UNLOCKED, input=push
 transition: push - input = p
 
 Your current state is: Locked
