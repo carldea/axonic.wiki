@@ -3,6 +3,7 @@ Please view the Wiki [here](https://github.com/carldea/axonic/wiki)
 - [0.0.1](https://github.com/carldea/axonic/releases/tag/release%2F0.0.1) 10/2024 - Initial creation.
 - [0.0.2](https://github.com/carldea/axonic/releases/tag/release%2F0.0.2) 10/06/2024 - Added a CLI tool to help developer visualize diagrams and transition tables.
 - [1.0.3](https://github.com/carldea/axonic/releases/tag/release%2F0.0.3) 10/07/2024 - Added new methods to define finer grain transitions.
+- [1.1.4](https://github.com/carldea/axonic/releases/tag/release%2F1.1.4) 10/10/2024 - Added description to State. Fixed a bug for simple transactions not using the correct previous state. Updated plantuml diagram styling.
 
 # Axonic
 A Java based state machine.
@@ -10,7 +11,7 @@ A Java based state machine.
 ## Use Cases
 The following are common use cases for state machines.
 - Complex UIs such having multiple flows such as adding, editing, saving, canceling, to name a few.
-- Transactions 
+- Transactions
 - Simple games, such as text adventure (MUDs)
 - Modeling Workflows
 
@@ -21,13 +22,12 @@ The following are common use cases for state machines.
 - Display a transition table of current state machine
 
 
-
 ## Quick Start
 To use Axonic in your project, download and install Java 17+ JDK.
 
 *Gradle:*
 ```gradle
-implementation 'org.carlfx:axonic:1.0.3'
+implementation 'org.carlfx:axonic:1.1.4'
 ```
 
 *Maven:*
@@ -35,7 +35,7 @@ implementation 'org.carlfx:axonic:1.0.3'
 <dependency>
     <groupId>org.carlfx</groupId>
     <artifactId>axonic</artifactId>
-    <version>1.0.3</version>
+    <version>1.1.4</version>
 </dependency>
 ```
 
@@ -46,7 +46,7 @@ requires org.carlfx.axonic;
 
 ```
 
-# Demo 
+# Demo
 Below you should see an example of a turnstile with an additional state 'Fred'.
 
 ![Screenshot 2024-10-06 at 10 55 33 PM](https://github.com/user-attachments/assets/c39371ab-9c55-4cea-bdc7-ea6f58257e84)
@@ -76,7 +76,7 @@ public enum TurnstileState implements State {
 ```
 
 ## Predefined States
-Predefined states are available to indicate an `INITIAL`, `STOP`, `INVALID` states located in 
+Predefined states are available to indicate an `INITIAL`, `STOP`, `INVALID` states located in
 
 ```java
 public enum StateEnum implements State {
@@ -96,7 +96,7 @@ public enum StateEnum implements State {
   // ... the rest
 }
 ```
-Next, we'll use the factory method to create a StateMachine based on a name and a state pattern. A state pattern is an object that represents the state machines states and transitions. 
+Next, we'll use the factory method to create a StateMachine based on a name and a state pattern. A state pattern is an object that represents the state machines states and transitions.
 
 ```java
 // Creating a turnstile State Machine based on a state pattern.
@@ -119,7 +119,6 @@ StateMachine turnstileSM = StateMachine.create("Turnstile", statePattern ->
    statePattern.initial(LOCKED)
                .t("push", LOCKED)            // From Locked push To Locked
                .t("coin", LOCKED, UNLOCKED)  // From Locked coin To Unlocked
-               .s(UNLOCKED)
                .t("coin")                    // From Unlocked coin To Unlocked <-- To will take on current state to next state
                .t("push")                    // From Unlocked push To Locked.  <-- To Locked is the next statement's state
                .s(LOCKED)
@@ -128,6 +127,8 @@ StateMachine turnstileSM = StateMachine.create("Turnstile", statePattern ->
                .t("hello2"));
 ```
 Above you'll notice a finer grain approach to defining a transition from and to states respectively. When one state is specified as the **To** state the previously set state will be the **From** state.
+
+**Note:** A transition's last specified state is the prior transition's `To state` or invoking `.s(current state)`.  
 
 Next, you can invoke code when a state is encountered.
 
@@ -147,7 +148,7 @@ turnstileSM.when(LOCKED, (t, input) ->
 
 As you will notice there are two ways to invoke code blocks:
 
-1. `BiConsumer<Transition, Object>` - `t` (Transition object) and an optional `input` parameter passed in from a previous transition. A Transition object has a name, from state and to state. 
+1. `BiConsumer<Transition, Object>` - `t` (Transition object) and an optional `input` parameter passed in from a previous transition. A Transition object has a name, from state and to state.
 2. `Runnable` - This allows the developer to execute any arbitrary code.
 
 Now that you've defined the State Machine let's start interacting with it.
@@ -225,7 +226,7 @@ stateDiagram-v2
    [*] --> Locked : initial
 ```
 
-Copy and paste the above to https://mermaid.live/ 
+Copy and paste the above to https://mermaid.live/
 
 ## How to diagram state machine in PlantUml syntax
 ```java
@@ -246,7 +247,7 @@ Fred --> Fred : hello2
 @enduml
 ```
 
-Copy and paste the above to https://www.plantuml.com/plantuml/uml 
+Copy and paste the above to https://www.plantuml.com/plantuml/uml
 
 
 # Interactive State Machine CLI
@@ -303,7 +304,7 @@ Enter command or transition: h
 
 ```
 ## Displaying all states
-All states can be displayed with the `show states` command 
+All states can be displayed with the `show states` command
 
 ```bash
 Your current state is: Locked
@@ -320,7 +321,7 @@ Showing available states for Turnstile
 ```
 
 ## Displaying a transition table
-A transition table describes the state pattern (flow). First column is the state, and subsequent columns are the transitions. 
+A transition table describes the state pattern (flow). First column is the state, and subsequent columns are the transitions.
 
 ```bash
 
